@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["router.ts"],
+  "sourcesContent": ["// @ts-nocheck\nimport { MelodiRouter } from '/static/base/melodiJS/index.js';\n\nconst EmptyView = { template: '<div></div>' };\n\nexport const router = new MelodiRouter({\n  mode: 'hash',\n  routes: [\n    { path: '/', name: 'tr-root', component: EmptyView },\n    { path: '/transactions', name: 'tr-transactions', component: EmptyView },\n    { path: '/journals', name: 'tr-journals', component: EmptyView },\n    { path: '*', name: 'tr-fallback', component: EmptyView },\n  ],\n});\n"],
+  "mappings": "AACA,OAAS,gBAAAA,MAAoB,iCAE7B,MAAMC,EAAY,CAAE,SAAU,aAAc,EAE/BC,EAAS,IAAIF,EAAa,CACrC,KAAM,OACN,OAAQ,CACN,CAAE,KAAM,IAAK,KAAM,UAAW,UAAWC,CAAU,EACnD,CAAE,KAAM,gBAAiB,KAAM,kBAAmB,UAAWA,CAAU,EACvE,CAAE,KAAM,YAAa,KAAM,cAAe,UAAWA,CAAU,EAC/D,CAAE,KAAM,IAAK,KAAM,cAAe,UAAWA,CAAU,CACzD,CACF,CAAC",
+  "names": ["MelodiRouter", "EmptyView", "router"]
+}

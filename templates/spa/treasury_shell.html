@@ -1,0 +1,80 @@
+<link rel="stylesheet" href="{{ _url('static', {'module': 'melodi_treasury', 'path': 'spa/treasury/treasury.css'}) }}">
+
+<div id="melodi-treasury-app" class="tr-shell">
+  <div class="ds-card tr-skeleton-card">
+    <div class="ds-skeleton-line" style="width: 32%; height: 24px; margin-bottom: 12px;"></div>
+    <div class="ds-skeleton-line" style="width: 55%; height: 14px; margin-bottom: 20px;"></div>
+    <div class="row g-3 mb-3">
+      <div class="col-6 col-md-3"><div class="ds-skeleton-line" style="height: 76px;"></div></div>
+      <div class="col-6 col-md-3"><div class="ds-skeleton-line" style="height: 76px;"></div></div>
+      <div class="col-6 col-md-3"><div class="ds-skeleton-line" style="height: 76px;"></div></div>
+      <div class="col-6 col-md-3"><div class="ds-skeleton-line" style="height: 76px;"></div></div>
+    </div>
+    <div class="ds-skeleton-line" style="height: 220px;"></div>
+  </div>
+</div>
+
+<script type="application/json" id="melodi-treasury-i18n">{{ {
+  "title": t('melodi_treasury.title', 'Trésorerie'),
+  "subtitle": t('melodi_treasury.subtitle', 'Caisses, banques, Mobile Money, virements et rapprochements'),
+  "tab_transactions": t('melodi_treasury.tab_transactions', 'Mouvements'),
+  "tab_journals": t('melodi_treasury.tab_journals', 'Caisses & Banques'),
+  "kpi_balance": t('melodi_treasury.kpi_balance', 'Solde total'),
+  "kpi_inflows": t('melodi_treasury.kpi_inflows', 'Encaissements'),
+  "kpi_outflows": t('melodi_treasury.kpi_outflows', 'Décaissements'),
+  "kpi_unreconciled": t('melodi_treasury.kpi_unreconciled', 'À rapprocher'),
+  "btn_record": t('melodi_treasury.btn_record', 'Nouveau mouvement'),
+  "btn_transfer": t('melodi_treasury.btn_transfer', 'Virement interne'),
+  "btn_new_journal": t('melodi_treasury.btn_new_journal', 'Nouveau compte'),
+  "btn_seed": t('melodi_treasury.btn_seed', 'Comptes par défaut'),
+  "btn_reconcile": t('melodi_treasury.btn_reconcile', 'Rapprocher'),
+  "btn_delete": t('melodi_treasury.btn_delete', 'Supprimer'),
+  "btn_save": t('melodi_treasury.btn_save', 'Enregistrer'),
+  "btn_cancel": t('melodi_treasury.btn_cancel', 'Annuler'),
+  "search_placeholder": t('melodi_treasury.search_placeholder', 'Rechercher un libellé, une référence...'),
+  "filter_all_journals": t('melodi_treasury.filter_all_journals', 'Tous les comptes'),
+  "filter_all_types": t('melodi_treasury.filter_all_types', 'Tous les flux'),
+  "filter_all_sources": t('melodi_treasury.filter_all_sources', 'Toutes les origines'),
+  "type_inflow": t('melodi_treasury.type_inflow', 'Encaissement'),
+  "type_outflow": t('melodi_treasury.type_outflow', 'Décaissement'),
+  "type_transfer_in": t('melodi_treasury.type_transfer_in', 'Virement entrant'),
+  "type_transfer_out": t('melodi_treasury.type_transfer_out', 'Virement sortant'),
+  "col_reference": t('melodi_treasury.col_reference', 'Référence'),
+  "col_journal": t('melodi_treasury.col_journal', 'Compte'),
+  "col_label": t('melodi_treasury.col_label', 'Libellé'),
+  "col_type": t('melodi_treasury.col_type', 'Type'),
+  "col_amount": t('melodi_treasury.col_amount', 'Montant'),
+  "col_status": t('melodi_treasury.col_status', 'Rapprochement'),
+  "col_origin": t('melodi_treasury.col_origin', 'Origine'),
+  "col_actions": t('melodi_treasury.col_actions', 'Actions'),
+  "col_code": t('melodi_treasury.col_code', 'Code'),
+  "col_name": t('melodi_treasury.col_name', 'Nom'),
+  "col_journal_type": t('melodi_treasury.col_journal_type', 'Nature'),
+  "col_balance": t('melodi_treasury.col_balance', 'Solde actuel'),
+  "status_reconciled": t('melodi_treasury.status_reconciled', 'Rapproché'),
+  "status_pending": t('melodi_treasury.status_pending', 'Non rapproché'),
+  "empty_transactions": t('melodi_treasury.empty_transactions', 'Aucun mouvement de trésorerie enregistré.'),
+  "empty_journals": t('melodi_treasury.empty_journals', 'Aucun compte de trésorerie configuré.'),
+  "modal_tx_title": t('melodi_treasury.modal_tx_title', 'Enregistrer un mouvement'),
+  "modal_transfer_title": t('melodi_treasury.modal_transfer_title', 'Virement interne entre comptes'),
+  "modal_journal_title": t('melodi_treasury.modal_journal_title', 'Nouveau compte de trésorerie'),
+  "field_journal": t('melodi_treasury.field_journal', 'Compte de trésorerie'),
+  "field_from_journal": t('melodi_treasury.field_from_journal', 'Compte source'),
+  "field_to_journal": t('melodi_treasury.field_to_journal', 'Compte destination'),
+  "field_type": t('melodi_treasury.field_type', 'Type de mouvement'),
+  "field_amount": t('melodi_treasury.field_amount', 'Montant'),
+  "field_label": t('melodi_treasury.field_label', 'Libellé'),
+  "field_code": t('melodi_treasury.field_code', 'Code'),
+  "field_name": t('melodi_treasury.field_name', 'Nom du compte'),
+  "field_journal_type": t('melodi_treasury.field_journal_type', 'Nature (caisse, banque, mobile money)'),
+  "field_currency": t('melodi_treasury.field_currency', 'Devise'),
+  "field_opening_balance": t('melodi_treasury.field_opening_balance', 'Solde d ouverture'),
+  "confirm_delete_tx": t('melodi_treasury.confirm_delete_tx', 'Supprimer ce mouvement et contrepasser le solde ?'),
+  "confirm_delete_journal": t('melodi_treasury.confirm_delete_journal', 'Supprimer ce compte de trésorerie ?'),
+  "saved_ok": t('melodi_treasury.saved_ok', 'Enregistré avec succès.'),
+  "reconciled_ok": t('melodi_treasury.reconciled_ok', 'Mouvement rapproché.'),
+  "deleted_ok": t('melodi_treasury.deleted_ok', 'Supprimé avec succès.'),
+  "seeded_ok": t('melodi_treasury.seeded_ok', 'Comptes par défaut initialisés.')
+} | tojson }}</script>
+
+<script type="module" src="{{ _url('static', {'module': 'melodi_treasury', 'path': 'spa/treasury/app.js'}) }}"></script>

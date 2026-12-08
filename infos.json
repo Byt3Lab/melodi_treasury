@@ -1,6 +1,13 @@
 {
-    "version": "0.1.0",
-    "name": "melodi_treasury",
-    "title": "Gestion de Trésorerie",
-    "description": "Suivi strict des flux de liquidités (caisses physiques, comptes bancaires, etc.)."
+  "name": "melodi_treasury",
+  "title": "MELODI Trésorerie",
+  "version": "2.0.0",
+  "description": "Gestion autonome de la trésorerie (caisses, comptes bancaires, Mobile Money, flux entrants/sortants, virements internes et rapprochement) avec traçabilité d'origine.",
+  "author": "BYT3LAB",
+  "category": "finance",
+  "icon": "account_balance",
+  "depends": [
+    "base"
+  ],
+  "depends_python": []
 }

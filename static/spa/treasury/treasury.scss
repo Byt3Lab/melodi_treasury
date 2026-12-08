@@ -1,0 +1,183 @@
+/* Mobile-First SCSS pour melodi_treasury (tokens var(--ds-*) uniquement) */
+
+.tr-shell {
+  padding: var(--ds-space-3, 12px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-4, 16px);
+}
+
+.tr-skeleton-card {
+  padding: var(--ds-space-4, 16px);
+}
+
+.tr-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-3, 12px);
+}
+
+.tr-header-title {
+  margin: 0;
+  font-size: var(--ds-font-size-xl, 1.35rem);
+  font-weight: 700;
+  color: var(--ds-text-primary, #111827);
+}
+
+.tr-header-subtitle {
+  margin: 4px 0 0;
+  font-size: var(--ds-font-size-sm, 0.875rem);
+  color: var(--ds-text-muted, #6b7280);
+}
+
+.tr-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2, 8px);
+}
+
+.tr-kpi-card {
+  padding: var(--ds-space-3, 12px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+}
+
+.tr-kpi-label {
+  font-size: var(--ds-font-size-xs, 0.75rem);
+  color: var(--ds-text-muted, #6b7280);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.tr-kpi-value {
+  font-size: var(--ds-font-size-lg, 1.25rem);
+  font-weight: 700;
+  color: var(--ds-text-primary, #111827);
+}
+
+.tr-kpi-value--positive {
+  color: var(--ds-success, #16a34a);
+}
+
+.tr-kpi-value--negative {
+  color: var(--ds-danger, #dc2626);
+}
+
+.tr-tabs {
+  display: flex;
+  gap: var(--ds-space-2, 8px);
+  border-bottom: 1px solid var(--ds-border-color, #e5e7eb);
+  padding-bottom: var(--ds-space-2, 8px);
+  overflow-x: auto;
+}
+
+.tr-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.tr-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2, 8px);
+}
+
+.tr-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tr-origin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--ds-radius-pill, 999px);
+  font-size: var(--ds-font-size-xs, 0.75rem);
+  font-weight: 600;
+  background: var(--ds-surface-subtle, #f3f4f6);
+  color: var(--ds-text-secondary, #374151);
+  text-decoration: none;
+  border: 1px solid var(--ds-border-color, #e5e7eb);
+}
+
+.tr-origin-badge--external {
+  background: var(--ds-primary-soft, #eef2ff);
+  color: var(--ds-primary, #4f46e5);
+  border-color: var(--ds-primary, #4f46e5);
+}
+
+.tr-amount-in {
+  color: var(--ds-success, #16a34a);
+  font-weight: 600;
+}
+
+.tr-amount-out {
+  color: var(--ds-danger, #dc2626);
+  font-weight: 600;
+}
+
+.tr-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 1050;
+  padding: var(--ds-space-2, 8px);
+}
+
+.tr-modal-dialog {
+  width: 100%;
+  max-width: 560px;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: var(--ds-space-4, 16px);
+}
+
+.tr-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ds-space-2, 8px);
+  margin-top: var(--ds-space-4, 16px);
+}
+
+.tr-toast {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 1100;
+  padding: 10px 16px;
+  border-radius: var(--ds-radius-md, 8px);
+  background: var(--ds-text-primary, #111827);
+  color: var(--ds-surface, #ffffff);
+  font-size: var(--ds-font-size-sm, 0.875rem);
+  box-shadow: var(--ds-shadow-md, 0 4px 12px rgba(0, 0, 0, 0.15));
+}
+
+@media (min-width: 768px) {
+  .tr-shell {
+    padding: var(--ds-space-5, 24px);
+  }
+
+  .tr-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .tr-toolbar {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .tr-modal-backdrop {
+    align-items: center;
+  }
+}
