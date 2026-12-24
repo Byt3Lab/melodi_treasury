@@ -24,8 +24,22 @@ class TreasuryModule(ApplicationModule):
 
     async def run_dev_migrations(self) -> None:
         from modules.melodi_treasury.models import TreasuryJournalModel, TreasuryTransactionModel
+        from modules.melodi_treasury.config import TreasuryTables
 
-        await self.app.db.create_all([TreasuryJournalModel, TreasuryTransactionModel])
+        await self.app.db.create_all([TreasuryJournalModel])
+        if getattr(self.app, "db", None) is not None and self.app.db.is_postgresql():
+            import importlib
+            from core.db.partitioning import ensure_partitioned_table_pg
+            mig_mod = importlib.import_module("modules.melodi_treasury.migrations.001_partition_transactions")
+            async with self.app.db.get_session() as session:
+                await ensure_partitioned_table_pg(
+                    session,
+                    TreasuryTables.TRANSACTIONS,
+                    mig_mod.build_treasury_transactions_pg_ddl(),
+                    index_sqls=mig_mod.TREASURY_TRANSACTIONS_PG_INDEXES,
+                )
+                await session.commit()
+        await self.app.db.create_all([TreasuryTransactionModel])
 
     def _register_actions(self) -> None:
         self.add_action("treasury.journals.list", self.action_list_journals)
@@ -105,6 +119,20 @@ class TreasuryModule(ApplicationModule):
             description="Détache payment_id sur les mouvements de trésorerie si le paiement est supprimé.",
         )
 
+        # Déclare les moyens de paiement gérés par la Trésorerie (caisse, banque, chèque) dans melodi_payment
+        hm = getattr(self.app, "hook_manager", None)
+        if hm and getattr(hm, "action", None):
+            treasury_providers = [
+                {"code": "CASH", "name": "Espèces (Caisse)", "provider_type": "manual", "source_module": "melodi_treasury"},
+                {"code": "BANK_TRANSFER", "name": "Virement Bancaire", "provider_type": "manual", "source_module": "melodi_treasury"},
+                {"code": "CHECK", "name": "Chèque", "provider_type": "manual", "source_module": "melodi_treasury"},
+            ]
+            for spec in treasury_providers:
+                try:
+                    await hm.action.execute("melodi_payment", "payment.providers.upsert", spec)
+                except Exception:
+                    pass
+
     async def load(self) -> None:
         self.permissions = self._get_permissions()
         self.treasury_service = TreasuryService(self)
@@ -115,6 +143,21 @@ class TreasuryModule(ApplicationModule):
         self._register_actions()
         self._register_routes()
         self._register_navigation()
+
+        try:
+            from modules.melodi_treasury.config import TreasuryTables
+            self.register_partitioned_table(
+                table_name=TreasuryTables.TRANSACTIONS,
+                column="created_at",
+                interval="yearly",
+                precreate=2,
+                create_default=True,
+                retention_periods=None,
+                retention_action="detach",
+                description="Ledger des transactions de trésorerie (conservation légale)",
+            )
+        except Exception:
+            pass
 
         await self.integration_with_module("melodi_branches", self._integrate_with_branches)
         await self.integration_with_module("melodi_payment", self._integrate_with_payment)
