@@ -59,6 +59,8 @@ function bootTreasurySpa() {
           currency_code: 'XAF',
           opening_balance: '0',
         },
+        journalPage: 1,
+        journalPerPage: 20,
       };
     },
     computed: {
@@ -78,6 +80,15 @@ function bootTreasurySpa() {
           map[j.id] = j;
         }
         return map;
+      },
+      paginatedJournals() {
+        const list = store.state.journals || [];
+        const helper = (window as any).melodi?.pagination;
+        if (helper && typeof helper.slice === 'function') {
+          return helper.slice(list, this.journalPage, this.journalPerPage);
+        }
+        const start = (this.journalPage - 1) * this.journalPerPage;
+        return list.slice(start, start + this.journalPerPage);
       },
     },
     methods: {
@@ -124,6 +135,21 @@ function bootTreasurySpa() {
       onSourceFilterChange(e: any) {
         store.commit('SET_SOURCE_FILTER', e?.target?.value ?? '');
         store.dispatch('fetchAll');
+      },
+      onTxPageChange(e: CustomEvent) {
+        store.commit('SET_TX_PAGE', Number(e?.detail?.page) || 1);
+        store.dispatch('fetchAll');
+      },
+      onTxPerPageChange(e: CustomEvent) {
+        store.commit('SET_TX_PER_PAGE', Number(e?.detail?.perPage) || 20);
+        store.dispatch('fetchAll');
+      },
+      onJournalsPageChange(e: CustomEvent) {
+        this.journalPage = Number(e?.detail?.page) || 1;
+      },
+      onJournalsPerPageChange(e: CustomEvent) {
+        this.journalPerPage = Number(e?.detail?.perPage) || 20;
+        this.journalPage = 1;
       },
       async submitTransaction() {
         const ok = await store.dispatch('recordTransaction', {
@@ -352,6 +378,13 @@ function bootTreasurySpa() {
               </tbody>
             </table>
           </div>
+          <ds-pagination
+            :page="state.txPage"
+            :per-page="state.txPerPage"
+            :total="state.totalTransactions"
+            @page-change="onTxPageChange"
+            @per-page-change="onTxPerPageChange"
+          ></ds-pagination>
         </div>
 
         <!-- Onglet Caisses & Banques -->
@@ -372,7 +405,7 @@ function bootTreasurySpa() {
                 <tr v-if="!state.loading && state.journals.length === 0">
                   <td colspan="6" class="text-center py-4">[[ i18n.empty_journals ]]</td>
                 </tr>
-                <tr v-for="j in state.journals" :key="j.id">
+                <tr v-for="j in paginatedJournals" :key="j.id">
                   <td><code>[[ j.code ]]</code></td>
                   <td>[[ j.name ]]</td>
                   <td>[[ j.journal_type ]]</td>
@@ -396,6 +429,13 @@ function bootTreasurySpa() {
               </tbody>
             </table>
           </div>
+          <ds-pagination
+            :page="journalPage"
+            :per-page="journalPerPage"
+            :total="state.journals.length"
+            @page-change="onJournalsPageChange"
+            @per-page-change="onJournalsPerPageChange"
+          ></ds-pagination>
         </div>
 
         <!-- Modale Nouveau Mouvement -->

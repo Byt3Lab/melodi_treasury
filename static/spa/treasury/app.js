@@ -1,4 +1,4 @@
-import{createApp as d}from"/static/base/melodiJS/index.js";import{router as l}from"./router.js";import{store as e}from"./store.js";function c(){const s=document.getElementById("melodi-treasury-i18n");if(!s)return{};try{return JSON.parse(s.textContent||"{}")}catch{return{}}}function u(s,n="currentColor"){const o=window._url;return typeof o=="function"?o("icons",{name:s,fill:n}):`/static_base_icons?name=${encodeURIComponent(s)}&fill=${encodeURIComponent(n)}`}function i(){const n=(window.location.hash||"").replace(/^#/,"").startsWith("/journals")?"journals":"transactions";e.commit("SET_TAB",n)}function r(){const s=document.getElementById("melodi-treasury-app");if(!s)return;const n=c();i(),window.addEventListener("hashchange",i);const o=d({data(){return{i18n:n,modal:"none",txForm:{journal_id:"",transaction_type:"inflow",amount:"",label:""},transferForm:{from_journal_id:"",to_journal_id:"",amount:"",label:"Virement interne"},journalForm:{code:"",name:"",journal_type:"cash",currency_code:"XAF",opening_balance:"0"}}},computed:{state(){return e.state},sourceModules(){const t=new Set;for(const a of e.state.transactions)a.source_module&&t.add(a.source_module);return Array.from(t).sort()},journalMap(){const t={};for(const a of e.state.journals)t[a.id]=a;return t}},methods:{iconUrl:u,switchTab(t){e.commit("SET_TAB",t),l.push(`/${t}`)},journalName(t){const a=this.journalMap[t];return a?`${a.code} \u2014 ${a.name}`:t},typeLabel(t){return this.i18n[`type_${t}`]||t},isInflow(t){return t==="inflow"||t==="transfer_in"},openModal(t){t==="tx"&&!this.txForm.journal_id&&e.state.journals.length>0&&(this.txForm.journal_id=e.state.journals[0].id),t==="transfer"&&e.state.journals.length>=2&&(this.transferForm.from_journal_id=e.state.journals[0].id,this.transferForm.to_journal_id=e.state.journals[1].id),this.modal=t},closeModal(){this.modal="none"},onSearchChange(t){e.commit("SET_SEARCH",t?.target?.value??""),e.dispatch("fetchAll")},onJournalFilterChange(t){e.commit("SET_JOURNAL_FILTER",t?.target?.value??""),e.dispatch("fetchAll")},onTypeFilterChange(t){e.commit("SET_TYPE_FILTER",t?.target?.value??""),e.dispatch("fetchAll")},onSourceFilterChange(t){e.commit("SET_SOURCE_FILTER",t?.target?.value??""),e.dispatch("fetchAll")},async submitTransaction(){await e.dispatch("recordTransaction",{payload:{...this.txForm},successMessage:this.i18n.saved_ok||"Enregistr\xE9."})&&(this.modal="none",this.txForm={journal_id:e.state.journals[0]?.id||"",transaction_type:"inflow",amount:"",label:""})},async submitTransfer(){await e.dispatch("transfer",{payload:{...this.transferForm},successMessage:this.i18n.saved_ok||"Virement effectu\xE9."})&&(this.modal="none",this.transferForm.amount="")},async submitJournal(){await e.dispatch("createJournal",{payload:{...this.journalForm},successMessage:this.i18n.saved_ok||"Compte cr\xE9\xE9."})&&(this.modal="none",this.journalForm={code:"",name:"",journal_type:"cash",currency_code:"XAF",opening_balance:"0"})},async doReconcile(t){await e.dispatch("reconcile",{id:t,successMessage:this.i18n.reconciled_ok||"Rapproch\xE9."})},async doDeleteTx(t){window.confirm(this.i18n.confirm_delete_tx||"Supprimer ce mouvement ?")&&await e.dispatch("deleteTransaction",{id:t,successMessage:this.i18n.deleted_ok||"Supprim\xE9."})},async doDeleteJournal(t){window.confirm(this.i18n.confirm_delete_journal||"Supprimer ce compte ?")&&await e.dispatch("deleteJournal",{id:t,successMessage:this.i18n.deleted_ok||"Supprim\xE9."})},async doSeed(){await e.dispatch("seedDefaults",this.i18n.seeded_ok||"Comptes initialis\xE9s.")}},template:`
+import{createApp as c}from"/static/base/melodiJS/index.js";import{router as i}from"./router.js";import{store as e}from"./store.js";function u(){const s=document.getElementById("melodi-treasury-i18n");if(!s)return{};try{return JSON.parse(s.textContent||"{}")}catch{return{}}}function p(s,n="currentColor"){const o=window._url;return typeof o=="function"?o("icons",{name:s,fill:n}):`/static_base_icons?name=${encodeURIComponent(s)}&fill=${encodeURIComponent(n)}`}function r(){const n=(window.location.hash||"").replace(/^#/,"").startsWith("/journals")?"journals":"transactions";e.commit("SET_TAB",n)}function d(){const s=document.getElementById("melodi-treasury-app");if(!s)return;const n=u();r(),window.addEventListener("hashchange",r);const o=c({data(){return{i18n:n,modal:"none",txForm:{journal_id:"",transaction_type:"inflow",amount:"",label:""},transferForm:{from_journal_id:"",to_journal_id:"",amount:"",label:"Virement interne"},journalForm:{code:"",name:"",journal_type:"cash",currency_code:"XAF",opening_balance:"0"},journalPage:1,journalPerPage:20}},computed:{state(){return e.state},sourceModules(){const t=new Set;for(const a of e.state.transactions)a.source_module&&t.add(a.source_module);return Array.from(t).sort()},journalMap(){const t={};for(const a of e.state.journals)t[a.id]=a;return t},paginatedJournals(){const t=e.state.journals||[],a=window.melodi?.pagination;if(a&&typeof a.slice=="function")return a.slice(t,this.journalPage,this.journalPerPage);const l=(this.journalPage-1)*this.journalPerPage;return t.slice(l,l+this.journalPerPage)}},methods:{iconUrl:p,switchTab(t){e.commit("SET_TAB",t),i.push(`/${t}`)},journalName(t){const a=this.journalMap[t];return a?`${a.code} \u2014 ${a.name}`:t},typeLabel(t){return this.i18n[`type_${t}`]||t},isInflow(t){return t==="inflow"||t==="transfer_in"},openModal(t){t==="tx"&&!this.txForm.journal_id&&e.state.journals.length>0&&(this.txForm.journal_id=e.state.journals[0].id),t==="transfer"&&e.state.journals.length>=2&&(this.transferForm.from_journal_id=e.state.journals[0].id,this.transferForm.to_journal_id=e.state.journals[1].id),this.modal=t},closeModal(){this.modal="none"},onSearchChange(t){e.commit("SET_SEARCH",t?.target?.value??""),e.dispatch("fetchAll")},onJournalFilterChange(t){e.commit("SET_JOURNAL_FILTER",t?.target?.value??""),e.dispatch("fetchAll")},onTypeFilterChange(t){e.commit("SET_TYPE_FILTER",t?.target?.value??""),e.dispatch("fetchAll")},onSourceFilterChange(t){e.commit("SET_SOURCE_FILTER",t?.target?.value??""),e.dispatch("fetchAll")},onTxPageChange(t){e.commit("SET_TX_PAGE",Number(t?.detail?.page)||1),e.dispatch("fetchAll")},onTxPerPageChange(t){e.commit("SET_TX_PER_PAGE",Number(t?.detail?.perPage)||20),e.dispatch("fetchAll")},onJournalsPageChange(t){this.journalPage=Number(t?.detail?.page)||1},onJournalsPerPageChange(t){this.journalPerPage=Number(t?.detail?.perPage)||20,this.journalPage=1},async submitTransaction(){await e.dispatch("recordTransaction",{payload:{...this.txForm},successMessage:this.i18n.saved_ok||"Enregistr\xE9."})&&(this.modal="none",this.txForm={journal_id:e.state.journals[0]?.id||"",transaction_type:"inflow",amount:"",label:""})},async submitTransfer(){await e.dispatch("transfer",{payload:{...this.transferForm},successMessage:this.i18n.saved_ok||"Virement effectu\xE9."})&&(this.modal="none",this.transferForm.amount="")},async submitJournal(){await e.dispatch("createJournal",{payload:{...this.journalForm},successMessage:this.i18n.saved_ok||"Compte cr\xE9\xE9."})&&(this.modal="none",this.journalForm={code:"",name:"",journal_type:"cash",currency_code:"XAF",opening_balance:"0"})},async doReconcile(t){await e.dispatch("reconcile",{id:t,successMessage:this.i18n.reconciled_ok||"Rapproch\xE9."})},async doDeleteTx(t){window.confirm(this.i18n.confirm_delete_tx||"Supprimer ce mouvement ?")&&await e.dispatch("deleteTransaction",{id:t,successMessage:this.i18n.deleted_ok||"Supprim\xE9."})},async doDeleteJournal(t){window.confirm(this.i18n.confirm_delete_journal||"Supprimer ce compte ?")&&await e.dispatch("deleteJournal",{id:t,successMessage:this.i18n.deleted_ok||"Supprim\xE9."})},async doSeed(){await e.dispatch("seedDefaults",this.i18n.seeded_ok||"Comptes initialis\xE9s.")}},template:`
       <div class="tr-container">
         <div class="tr-header">
           <div>
@@ -160,6 +160,13 @@ import{createApp as d}from"/static/base/melodiJS/index.js";import{router as l}fr
               </tbody>
             </table>
           </div>
+          <ds-pagination
+            :page="state.txPage"
+            :per-page="state.txPerPage"
+            :total="state.totalTransactions"
+            @page-change="onTxPageChange"
+            @per-page-change="onTxPerPageChange"
+          ></ds-pagination>
         </div>
 
         <!-- Onglet Caisses & Banques -->
@@ -180,7 +187,7 @@ import{createApp as d}from"/static/base/melodiJS/index.js";import{router as l}fr
                 <tr v-if="!state.loading && state.journals.length === 0">
                   <td colspan="6" class="text-center py-4">[[ i18n.empty_journals ]]</td>
                 </tr>
-                <tr v-for="j in state.journals" :key="j.id">
+                <tr v-for="j in paginatedJournals" :key="j.id">
                   <td><code>[[ j.code ]]</code></td>
                   <td>[[ j.name ]]</td>
                   <td>[[ j.journal_type ]]</td>
@@ -204,6 +211,13 @@ import{createApp as d}from"/static/base/melodiJS/index.js";import{router as l}fr
               </tbody>
             </table>
           </div>
+          <ds-pagination
+            :page="journalPage"
+            :per-page="journalPerPage"
+            :total="state.journals.length"
+            @page-change="onJournalsPageChange"
+            @per-page-change="onJournalsPerPageChange"
+          ></ds-pagination>
         </div>
 
         <!-- Modale Nouveau Mouvement -->
@@ -311,5 +325,5 @@ import{createApp as d}from"/static/base/melodiJS/index.js";import{router as l}fr
           </form>
         </div>
       </div>
-    `});o.use(l),o.use(e),o.mount(s),e.dispatch("fetchAll")}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",r):r();
+    `});o.use(i),o.use(e),o.mount(s),e.dispatch("fetchAll")}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",d):d();
 //# sourceMappingURL=app.js.map

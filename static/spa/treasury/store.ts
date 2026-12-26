@@ -27,6 +27,8 @@ export const store = new MelodiStore({
     journals: [] as any[],
     transactions: [] as any[],
     totalTransactions: 0,
+    txPage: 1,
+    txPerPage: 20,
     search: '',
     journalFilter: '',
     typeFilter: '',
@@ -56,19 +58,30 @@ export const store = new MelodiStore({
     },
     SET_TRANSACTIONS(state, { items, total }: { items: any[]; total: number }) {
       state.transactions = Array.isArray(items) ? items : [];
-      state.totalTransactions = Number(total || state.transactions.length);
+      state.totalTransactions = Number(total ?? state.transactions.length);
+    },
+    SET_TX_PAGE(state, page: number) {
+      state.txPage = Math.max(1, Number(page) || 1);
+    },
+    SET_TX_PER_PAGE(state, perPage: number) {
+      state.txPerPage = Math.max(1, Number(perPage) || 20);
+      state.txPage = 1;
     },
     SET_SEARCH(state, val: string) {
       state.search = val || '';
+      state.txPage = 1;
     },
     SET_JOURNAL_FILTER(state, val: string) {
       state.journalFilter = val || '';
+      state.txPage = 1;
     },
     SET_TYPE_FILTER(state, val: string) {
       state.typeFilter = val || '';
+      state.txPage = 1;
     },
     SET_SOURCE_FILTER(state, val: string) {
       state.sourceFilter = val || '';
+      state.txPage = 1;
     },
     SET_LOADING(state, flag: boolean) {
       state.loading = Boolean(flag);
@@ -91,7 +104,12 @@ export const store = new MelodiStore({
       commit('SET_LOADING', true);
       commit('SET_ERROR', null);
       try {
-        const params = new URLSearchParams({ limit: '200' });
+        const perPage = Math.max(1, Number(state.txPerPage) || 20);
+        const page = Math.max(1, Number(state.txPage) || 1);
+        const params = new URLSearchParams({
+          limit: String(perPage),
+          offset: String((page - 1) * perPage),
+        });
         if (state.search.trim()) params.set('search', state.search.trim());
         if (state.journalFilter) params.set('journal_id', state.journalFilter);
         if (state.typeFilter) params.set('transaction_type', state.typeFilter);
