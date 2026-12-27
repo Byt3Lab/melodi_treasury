@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from core.module import ApplicationModule, Permission
+from core.module import ApplicationModule, Perm
 from modules.melodi_treasury.config import TreasuryTables
 from modules.melodi_treasury.controllers.api import TreasuryAPIController
 from modules.melodi_treasury.controllers.web import TreasuryWebController
@@ -16,11 +16,10 @@ class TreasuryModule(ApplicationModule):
         super().__init__(name="melodi_treasury", router_name="melodi_treasury")
         self.treasury_service: TreasuryService | None = None
 
-    def _get_permissions(self) -> list[Permission]:
-        return [
-            Permission(self, "treasury:read", description="Consulter les comptes de trésorerie, soldes et mouvements"),
-            Permission(self, "treasury:write", description="Créer des comptes, enregistrer des flux, virements et rapprochements"),
-        ]
+    permissions = [
+        Perm("treasury:read", description="Consulter les comptes de trésorerie, soldes et mouvements"),
+        Perm("treasury:write", description="Créer des comptes, enregistrer des flux, virements et rapprochements"),
+    ]
 
     async def run_dev_migrations(self) -> None:
         from modules.melodi_treasury.models import TreasuryJournalModel, TreasuryTransactionModel
@@ -134,7 +133,6 @@ class TreasuryModule(ApplicationModule):
                     pass
 
     async def load(self) -> None:
-        self.permissions = self._get_permissions()
         self.treasury_service = TreasuryService(self)
 
         if getattr(getattr(self.app, "server", None), "app", None) and self.app.server.app.debug:
